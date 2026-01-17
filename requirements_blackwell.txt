@@ -1,0 +1,66 @@
+# GLOVER Requirements for Blackwell GPU (RTX PRO 6000, sm_120)
+# 
+# GPU: NVIDIA RTX PRO 6000 Blackwell Server Edition (Compute Capability 12.0)
+# CUDA Driver: 13.0
+# CUDA Toolkit: 12.8
+# Python: 3.9
+#
+# 安装步骤：
+# 1. 首先运行 install_blackwell.sh 脚本
+# 2. 或手动按以下步骤安装：
+#    - pip install --pre torch torchvision torchaudio --index-url https://download.pytorch.org/whl/nightly/cu128
+#    - pip install -r requirements_blackwell.txt
+#
+# 经过验证的版本（2026-01-17）：
+# - PyTorch: 2.8.0+cu128 (Nightly)
+# - NCCL: 2.27.3
+# - DeepSpeed: 0.16.2
+
+# ===== Core Deep Learning =====
+# PyTorch 需要单独安装 Nightly 版本（见上方说明）
+# 不要通过 requirements 安装 torch
+
+# ===== Transformers & PEFT =====
+transformers>=4.40.0
+peft>=0.10.0
+accelerate>=1.0.0
+
+# ===== DeepSpeed =====
+deepspeed>=0.15.0
+
+# ===== Computer Vision =====
+opencv-python-headless>=4.9.0
+Pillow>=10.0.0
+scipy>=1.12.0
+scikit-image>=0.22.0
+matplotlib>=3.8.0
+
+# ===== Data Processing =====
+# 注意：numpy 必须 <2.0，否则与 transformers/scipy 不兼容
+numpy>=1.24.0,<2.0.0
+pandas>=2.0.0
+pycocotools>=2.0.7
+
+# ===== Logging =====
+tensorboard>=2.16.0
+swanlab>=0.3.0
+
+# ===== Utilities =====
+tqdm>=4.66.0
+requests>=2.31.0
+packaging>=24.0
+pyyaml>=6.0
+
+# ===== Tokenizer =====
+sentencepiece>=0.2.0
+tokenizers>=0.15.0
+
+# ===== Others =====
+regex
+shortuuid>=1.0.0
+einops>=0.7.0
+
+# ===== 不再需要的依赖（已验证） =====
+# bitsandbytes - 与 Triton 3.x 不兼容，bf16 训练不需要
+# triton - 由 PyTorch Nightly 自动安装
+# flash-attn - 需要单独从源码编译，且 Blackwell 支持待验证
